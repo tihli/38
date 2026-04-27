@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TIHLI CAR - Location</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#000;color:#fff;overflow-x:hidden;}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;background:#000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  z-index:9999;
+}
+.spinner{
+  width:50px;height:50px;border:4px solid #222;
+  border-top:4px solid #FFCC00;border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* HEADER */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 25px;position:fixed;top:0;width:100%;
+  background:rgba(0,0,0,0.85);border-bottom:1px solid #222;
+  backdrop-filter:blur(10px);z-index:1000;
+}
+.logo{color:#FFCC00;font-weight:bold;}
+nav a{color:#bbb;margin:0 8px;text-decoration:none;font-size:13px;}
+.btn{padding:10px 12px;border-radius:25px;font-weight:bold;text-decoration:none;font-size:12px;}
+
+/* HERO */
+.hero{
+  height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:20px;
+  background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover fixed;
+  position:relative;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;background:rgba(0,0,0,0.6);
+}
+.hero-content{position:relative;z-index:2;}
+.hero h1{color:#FFCC00;font-size:40px;}
+.hero p{color:#ccc;margin-top:10px;max-width:600px;}
+.btn-main{
+  margin-top:20px;background:#FFCC00;color:#000;
+  padding:12px 25px;border-radius:30px;font-weight:bold;text-decoration:none;
+}
+
+/* SECTIONS */
+section{
+  padding:70px 20px;text-align:center;
+  opacity:0;transform:translateY(30px);
+  transition:0.8s;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+  background:#0a0a0a;
+}
+.stat-box{
+  background:#111;padding:25px;border-radius:15px;
+  border:1px solid #222;transition:0.3s;
+}
+.stat-box:hover{transform:translateY(-5px);border-color:#FFCC00;}
+.stat-box h3{color:#FFCC00;font-size:28px;}
+.stat-box p{color:#bbb;margin-top:5px;}
+
+/* ABOUT */
+.about h2,.reservation h2,.reviews h2{color:#FFCC00;margin-bottom:10px;}
+.about p{color:#ccc;max-width:700px;margin:auto;line-height:1.6;}
+
+/* RESERVATION */
+.reservation form{
+  max-width:500px;margin:auto;background:#111;
+  padding:20px;border-radius:15px;border:1px solid #222;
+}
+.reservation input,.reservation select,.reservation textarea{
+  width:100%;padding:12px;margin:10px 0;
+  background:#000;border:1px solid #333;color:#fff;border-radius:8px;
+}
+.reservation button{
+  width:100%;padding:12px;background:#FFCC00;
+  border:none;font-weight:bold;border-radius:8px;cursor:pointer;
+}
+
+/* REVIEWS */
+.reviews{background:#0a0a0a;}
+.review-box{
+  max-width:600px;margin:10px auto;background:#111;
+  padding:15px;border-radius:12px;border:1px solid #222;
+}
+.review-box span{color:#FFCC00;}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:30px;border-top:1px solid #222;color:#bbb;
+}
+/* 📱 MOBILE RESPONSIVE (ضعه هنا) */
+@media(max-width:768px){
+
+  header{
+    flex-direction:column;
+    gap:10px;
+    padding:10px;
+  }
+
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  nav a{
+    font-size:12px;
+  }
+
+  .hero h1{
+    font-size:28px;
+  }
+
+  .hero p{
+    font-size:14px;
+  }
+
+  .btn{
+    font-size:10px;
+    padding:6px 10px;
+  }
+
+  section{
+    padding:50px 15px;
+  }
+
+  .stat-box h3{
+    font-size:22px;
+  }
+
+  .reservation form{
+    padding:15px;
+  }
+
+  .cars{
+    grid-template-columns:1fr;
+  }
+
+  .car img{
+    height:150px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="spinner"></div>
+  <p style="color:#FFCC00;margin-top:10px;">TIHLI CAR...</p>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🚗 TIHLI CAR</div>
+
+  <nav>
+    <a href="#home">ACCUEIL</a>
+    <a href="cars.html">VOITURES</a>
+    <a href="#stats">STATS</a>
+    <a href="#reservation">RÉSERVATION</a>
+    <a href="#reviews">AVIS</a>
+  </nav>
+
+  <div style="display:flex;gap:5px;align-items:center;">
+    <a class="btn" style="background:#FFCC00;color:#000;" href="tel:+212694205271">CALL</a>
+    <a class="btn" style="background:#25D366;color:#fff;" href="https://wa.me/212694205271">WA</a>
+    <a class="btn" style="background:#E1306C;color:#fff;" href="https://www.instagram.com/tihli.rent.car/" target="_blank">IG</a>
+    <a class="btn" style="background:#1877F2;color:#fff;" href="https://www.facebook.com/profile.php?id=100050324903748" target="_blank">FB</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>LOUEZ EN TOUTE CONFIANCE</h1>
+    <p>Location de voitures à Ouarzazate - service rapide 24/7</p>
+    <a class="btn-main" href="#reservation">Réserver</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="stats">
+  <div class="stat-box"><h3 class="counter" data-target="24">0</h3><p>Service 24/7</p></div>
+  <div class="stat-box"><h3 class="counter" data-target="500">0</h3><p>Clients satisfaits</p></div>
+  <div class="stat-box"><h3 class="counter" data-target="50">0</h3><p>Voitures</p></div>
+  <div class="stat-box"><h3 class="counter" data-target="5">0</h3><p>Évaluation ★</p></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <h2>À PROPOS</h2>
+  <p>
+    TIHLI CAR est une agence de location de voitures à Ouarzazate,
+    offrant des véhicules modernes et un service professionnel 24/7.
+  </p>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <h2>RÉSERVATION</h2>
+
+  <form onsubmit="sendToWhatsApp(event)">
+    <input id="name" type="text" placeholder="Nom complet" required>
+    <input id="phone" type="tel" placeholder="Téléphone" required>
+    <input id="start" type="date" required>
+    <input id="end" type="date" required>
+
+    <textarea id="msg" placeholder="Message..."></textarea>
+
+    <button type="submit">Envoyer via WhatsApp</button>
+  </form>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <h2>AVIS CLIENTS</h2>
+
+  <div class="review-box">
+    <p>⭐⭐⭐⭐⭐</p>
+    <span>“Service rapide et professionnel.”</span>
+    <p>- Youssef</p>
+  </div>
+
+  <div class="review-box">
+    <p>⭐⭐⭐⭐⭐</p>
+    <span>“Voitures propres et prix correct.”</span>
+    <p>- Sara</p>
+  </div>
+
+  <div class="review-box">
+    <p>⭐⭐⭐⭐⭐</p>
+    <span>“Excellent service 24/7.”</span>
+    <p>- Mehdi</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="margin-bottom:10px;">
+    <a href="https://www.instagram.com/tihli.rent.car/" target="_blank" style="color:#E1306C;margin:0 10px;">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=100050324903748" target="_blank" style="color:#1877F2;margin:0 10px;">Facebook</a>
+  </div>
+
+  © 2026 TIHLI CAR
+</footer>
+<style>
+/* كل الكود ديالك */
+
+/* FOOTER */
+footer{
+  text-align:center;padding:30px;border-top:1px solid #222;color:#bbb;
+}
+
+
+</style>
+<script>
+window.onload=()=>{
+  document.getElementById('loader').style.display='none';
+};
+
+/* SECTION ANIMATION */
+const sections=document.querySelectorAll('section');
+const observer=new IntersectionObserver(e=>{
+  e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')});
+});
+sections.forEach(s=>observer.observe(s));
+
+/* AUTO SELECT CAR FROM cars.html */
+window.addEventListener("load",()=>{
+  const params=new URLSearchParams(window.location.search);
+  const car=params.get("car");
+  if(car){
+    document.getElementById("car").value=car;
+    document.getElementById("reservation").scrollIntoView({behavior:"smooth"});
+  }
+});
+
+/* WHATSAPP */
+function sendToWhatsApp(e){
+  e.preventDefault();
+
+  const text =
+`🚗 TIHLI CAR RESERVATION
+
+👤 ${name.value}
+📞 ${phone.value}
+📅 ${start.value} → ${end.value}
+📝 ${msg.value}`;
+
+  window.open("https://wa.me/212694205271?text="+encodeURIComponent(text));
+}
+
+/* COUNTER */
+const counters=document.querySelectorAll('.counter');
+
+const counterObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      const target=+el.dataset.target;
+      let count=0;
+
+      const update=()=>{
+        count+=target/60;
+        if(count<target){
+          el.innerText=Math.floor(count);
+          requestAnimationFrame(update);
+        }else{
+          el.innerText=target;
+        }
+      };
+      update();
+      counterObserver.unobserve(el);
+    }
+  });
+});
+
+counters.forEach(c=>counterObserver.observe(c));
+</script>
+
+</body>
+</html>

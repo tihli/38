@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nos Voitures - TIHLI CAR</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#000;color:#fff;}
+
+/* HEADER */
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 25px;background:#000;border-bottom:1px solid #222;
+}
+.logo{color:#FFCC00;font-weight:bold;}
+a{color:#bbb;text-decoration:none;margin:0 10px;}
+
+/* TITLE */
+.title{text-align:center;padding:30px;}
+.title h1{color:#FFCC00;}
+
+/* GRID */
+.cars{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+/* CARD */
+.car{
+  background:#111;border-radius:15px;overflow:hidden;
+  border:1px solid #222;transition:0.3s;
+}
+.car:hover{transform:translateY(-5px);border-color:#FFCC00;}
+
+.car img{
+  width:100%;height:180px;object-fit:cover;
+}
+
+.car h3{margin:10px;}
+.car p{margin:0 10px 10px;color:#bbb;}
+
+.car button{
+  background:#FFCC00;border:none;
+  padding:10px;margin:10px;
+  width:90%;border-radius:20px;
+  font-weight:bold;cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:20px;border-top:1px solid #222;margin-top:30px;
+}
+@media(max-width:768px){
+
+  /* 🚗 سيارات: جوج فصف في الهاتف */
+  .cars{
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    padding:10px;
+  }
+
+  .car img{
+    height:120px;
+  }
+
+  .car h3{
+    font-size:14px;
+  }
+
+  .car p{
+    font-size:12px;
+  }
+
+  .car button{
+    font-size:12px;
+    padding:8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"> TIHLI CAR</div>
+<div>
+    <a href="index.html">Accueil</a>
+  </div>
+</header>
+
+<div class="title">
+  <h1>Nos Voitures</h1>
+  <p>Choisissez votre voiture et réservez</p>
+</div>
+
+<section class="cars">
+
+<!-- Dacia Logan -->
+<div class="car">
+<img src="Logan.jfif">
+<h3>Dacia Logan</h3>
+<p>32€ / jour</p>
+<button onclick="book('Dacia Logan - 32€')">Réserver</button>
+</div>
+
+<!-- Sandero -->
+<div class="car">
+<img src="Duster .jfif">
+<h3>Dacia Sandero</h3>
+<p>30€ / jour</p>
+<button onclick="book('Dacia Sandero - 30€')">Réserver</button>
+</div>
+
+<!-- Duster -->
+<div class="car">
+<img src="Dacia Duster .jfif">
+<h3>Dacia Duster</h3>
+<p>40€ / jour</p>
+<button onclick="book('Dacia Duster - 40€')">Réserver</button>
+</div>
+
+<!-- Clio 5 -->
+<div class="car">
+<img src="Renault Japon .jfif">
+<h3>Renault Clio 5</h3>
+<p>30€ / jour</p>
+<button onclick="book('Clio 5 - 30€')">Réserver</button>
+</div>
+
+<!-- C3 -->
+<div class="car">
+<img src="Citroën C3 .jfif">
+<h3>Citroen C3</h3>
+<p>30€ / jour</p>
+<button onclick="book('Citroen C3 - 30€')">Réserver</button>
+</div>
+
+<!-- Picanto -->
+<div class="car">
+<img src=" Picanto GT.jfif">
+<h3>Kia Picanto</h3>
+<p>25€ / jour</p>
+<button onclick="book('Kia Picanto - 25€')">Réserver</button>
+</div>
+
+<!-- 208 -->
+<div class="car">
+<img src="Peugeot 208 .jfif">
+<h3>Peugeot 208</h3>
+<p>30€ / jour</p>
+<button onclick="book('Peugeot 208 - 30€')">Réserver</button>
+</div>
+
+<!-- Jogger -->
+<div class="car">
+<img src="Dacia Jogger .jfif">
+<h3>Dacia Jogger (7 places)</h3>
+<p>40€ / jour</p>
+<button onclick="book('Dacia Jogger 7 places - 40€')">Réserver</button>
+</div>
+
+<!-- Accent -->
+<div class="car">
+<img src="Descarga Manual _.jfif">
+<h3>Hyundai Accent Automatique</h3>
+<p>35€ / jour</p>
+<button onclick="book('Accent Auto - 35€')">Réserver</button>
+</div>
+
+<!-- T-Roc -->
+<div class="car">
+<img src="Volkswagen T-Roc.jfif">
+<h3>Volkswagen T-Roc</h3>
+<p>70€ / jour</p>
+<button onclick="book('T-Roc - 70€')">Réserver</button>
+</div>
+
+<!-- Tucson -->
+<div class="car">
+<img src="Hyundai Tucson.jfif">
+<h3>Hyundai Tucson</h3>
+<p>60€ / jour</p>
+<button onclick="book('Tucson - 60€')">Réserver</button>
+</div>
+
+</section>
+
+<footer>
+© 2026 TIHLI CAR
+</footer>
+
+<script>
+function book(car){
+  const text = `🚗 Réservation TIHLI CAR
+
+Voiture: ${car}
+Je souhaite réserver.`;
+
+  window.open("https://wa.me/212694205271?text=" + encodeURIComponent(text));
+}
+</script>
+
+</body>
+</html>
